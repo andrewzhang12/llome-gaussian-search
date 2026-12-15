@@ -1,0 +1,86 @@
+[
+  {
+    "mode": "diagonal",
+    "scale": 0.35,
+    "step": 0.4,
+    "best": 0.057037353515625,
+    "expected_proxy": 0.9522033172964488
+  },
+  {
+    "mode": "diagonal",
+    "scale": 0.35,
+    "step": 1.0,
+    "best": 0.05560302734375,
+    "expected_proxy": 1.2855592400544247
+  },
+  {
+    "mode": "fixed",
+    "scale": 0.35,
+    "step": 0.4,
+    "best": 0.054229736328125,
+    "expected_proxy": 0.7843464300578107
+  },
+  {
+    "mode": "fixed",
+    "scale": 0.35,
+    "step": 1.0,
+    "best": 0.05377197265625,
+    "expected_proxy": 1.3527114458828406
+  },
+  {
+    "mode": "diagonal",
+    "scale": 0.8,
+    "step": 0.4,
+    "best": 0.0537109375,
+    "expected_proxy": 0.7972646425173556
+  },
+  {
+    "mode": "fixed",
+    "scale": 0.8,
+    "step": 0.4,
+    "best": 0.052734375,
+    "expected_proxy": 0.6399153228699609
+  },
+  {
+    "mode": "diagonal",
+    "scale": 0.8,
+    "step": 1.0,
+    "best": 0.050872802734375,
+    "expected_proxy": 1.2614107566183863
+  },
+  {
+    "mode": "path",
+    "scale": 0.35,
+    "step": 0.4,
+    "best": 0.050628662109375,
+    "expected_proxy": 1.0627653913379067
+  },
+  {
+    "mode": "fixed",
+    "scale": 0.8,
+    "step": 1.0,
+    "best": 0.0501708984375,
+    "expected_proxy": 1.2405544740371335
+  },
+  {
+    "mode": "path",
+    "scale": 0.8,
+    "step": 0.4,
+    "best": 0.049591064453125,
+    "expected_proxy": 1.012093859056754
+  },
+  {
+    "mode": "path",
+    "scale": 0.8,
+    "step": 1.0,
+    "best": 0.048858642578125,
+    "expected_proxy": 1.2554416939893789
+  },
+  {
+    "mode": "path",
+    "scale": 0.35,
+    "step": 1.0,
+    "best": 0.048126220703125,
+    "expected_proxy": 1.2614365954672286
+  }
+]

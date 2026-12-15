@@ -1,0 +1,10 @@
+{
+  "wheel": "pytorch-holo==0.0.1",
+  "wheel_sha256": "ffae0614431381ab59efed0af5f60b2d5ad3e6a901f64e4bffdb46a7702da28e",
+  "same_cpu_trajectory": true,
+  "matching_raw_particle_rows_and_scores": 30000,
+  "effective_seed": 50494,
+  "warm_best": 0.09375,
+  "terminal_ga_best": 0.09375,
+  "torch": "2.15.0"
+}

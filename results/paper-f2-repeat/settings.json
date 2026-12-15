@@ -1,0 +1,18 @@
+{
+  "output": "results/paper-f2-repeat",
+  "seeds": [
+    77,
+    88,
+    99,
+    110,
+    121,
+    132
+  ],
+  "task_seed": 0,
+  "length": 32,
+  "alphabet": 32,
+  "rounds": 6,
+  "steps": 45,
+  "batch": 16,
+  "initial": 64
+}

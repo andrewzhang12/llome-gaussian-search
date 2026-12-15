@@ -1,0 +1,16 @@
+{
+  "model_parameters": 227904,
+  "max_cached_full_logp_error": 4.76837158203125e-07,
+  "same_seed_candidate_reproduction": true,
+  "timing_seconds": {
+    "CPU_4threads": {
+      "train_12_batches": 0.2246658327,
+      "generate_768": 0.3079327503
+    },
+    "MPS": {
+      "train_12_batches": 0.8773742085,
+      "generate_768": 1.5509436252
+    }
+  },
+  "timing_script": "time_device.py"
+}

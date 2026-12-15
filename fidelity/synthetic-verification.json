@@ -1,0 +1,15 @@
+{
+  "upstream": "https://github.com/prescient-design/holo-bench/tree/a58d03ed7edfadb56f88483b3444b8d8fede6a95",
+  "verification_date": "2026-12-12",
+  "upstream_path": "holo/test_functions/closed_form/_ehrlich.py",
+  "comparison": "Verified random instance construction, transition matrices, motifs, spacings, finite scores, infeasibility, and global optimum against upstream Ehrlich.evaluate_true. The base class constructor was replaced with a torch.nn.Module initializer for this comparison; the upstream constructor and scoring methods ran unchanged.",
+  "cases": [
+    {"alphabet":8,"length":16,"motifs":3,"motif_length":4,"quantization":4,"task_seed":0},
+    {"alphabet":8,"length":16,"motifs":3,"motif_length":4,"quantization":2,"task_seed":1},
+    {"alphabet":32,"length":32,"motifs":4,"motif_length":4,"quantization":4,"task_seed":0}
+  ],
+  "probes_per_case": {"unique_feasible_starts_seed_42":127,"uniform_integer_strings_numpy_seed_42":128,"upstream_known_optimum":1},
+  "probe_count":768,
+  "exact_score_mismatches":0,
+  "initialization_difference": "The reduced experiment starts with unique feasible draws from the Markov chain. The paper warms up a genetic algorithm from an initial draw."
+}

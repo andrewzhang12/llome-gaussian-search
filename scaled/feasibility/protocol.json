@@ -1,0 +1,58 @@
+{
+  "task": "Ehrlich f2",
+  "effective_task_seed": 50494,
+  "shared_ga_seed": 50494,
+  "paired_seeds": [
+    501,
+    502,
+    503,
+    504,
+    505,
+    506
+  ],
+  "methods": [
+    "fixed",
+    "learned"
+  ],
+  "ga_generations": 10,
+  "ga_particles": 1000,
+  "outer_rounds": 10,
+  "labels_per_round": 2000,
+  "refinement_stages": 10,
+  "parents": 80,
+  "children": 10,
+  "tokens": 32,
+  "train_steps_per_round": 96,
+  "train_batch": 32,
+  "terminal_metric": "best true score by 30000 paid evaluations",
+  "additional_metrics": [
+    "per-round query-averaged best",
+    "batch feasibility",
+    "batch score with invalid zero"
+  ],
+  "locked_before_heldout": true,
+  "scalar_settings": {
+    "unknown_prior": 0.6,
+    "step": 1.0,
+    "scale": 0.35,
+    "modes": [
+      "fixed",
+      "diagonal"
+    ],
+    "dev_seeds": [
+      201,
+      202,
+      203,
+      204
+    ]
+  },
+  "purpose": "Independent follow-up. Matched feasibility-aware proxy, descriptors and scalar optimizer. Endpoint = best true score at 30,000 calls.",
+  "source_sha256": {
+    "feasibility/driver.py": "17c2f9ca11452c99ebf09de775ee1b55edcdc940dafcc725466f1f095b703267",
+    "feasibility/proxy.py": "69fee9a29d763bfb5250e6301f03c7f9e2dabdae60d49d203c0f21241fc27e45",
+    "feasibility/lock.json": "9d1b6e02f194fbee2ab174eb71ef32d58ca98d75495ed30d6727c1fdcdec5938",
+    "search_policy.py": "42ce941208f43dc0f8d8bbb2ab34e8ccd3dcb0c957e93b53e3a9c6ef5ea6b645",
+    "run.py": "35312317c9f174da7d030aec0fbd962fabf300122f0ffc3254bbcc8459e8e3aa",
+    "editor.py": "906cbc4e18bd137f1c1b10474a6c177782bd9aa43d1bd86e12c42eee684568cd"
+  }
+}

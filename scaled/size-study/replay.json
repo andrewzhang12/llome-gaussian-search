@@ -1,0 +1,22 @@
+[
+  {
+    "size": "small",
+    "policy": "baseline",
+    "seed": 501,
+    "round": 1,
+    "candidates_exact": 2000,
+    "scores_exact": 2000,
+    "pairs": 2730,
+    "mean_loss": 0.34254205226898193
+  },
+  {
+    "size": "medium",
+    "policy": "fixed",
+    "seed": 501,
+    "round": 1,
+    "candidates_exact": 2000,
+    "scores_exact": 2000,
+    "pairs": 2730,
+    "mean_loss": 0.24169279634952545
+  }
+]

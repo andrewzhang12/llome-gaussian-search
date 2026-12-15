@@ -1,0 +1,186 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=.83in,bottom=.80in,headheight=14pt,headsep=15pt,footskip=23pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,array,graphicx}
+\usepackage[font=small,labelfont=normalfont,labelsep=period,justification=raggedright,singlelinecheck=false]{caption}
+\captionsetup{hypcap=false}
+\usepackage{titlesec,fancyhdr}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Adaptive Gaussian search for candidate selection in LLOME},pdfauthor={Andrew Zhang}}
+\titleformat{\section}{\large\bfseries}{\thesection}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.5pt plus .5pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\bibsep}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Adaptive Gaussian search in LLOME}
+\fancyhead[R]{\small Andrew Zhang}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\plotfigure}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=\linewidth]{plots/#1.pdf}\par
+  \captionof{figure}{#2}\label{#3}\end{minipage}\par\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\raggedbottom
+\begin{document}
+\fontsize{10.75}{13.6}\selectfont
+\thispagestyle{opening}
+\begin{center}
+{\fontsize{22}{25}\selectfont Adaptive Gaussian search for\\candidate selection in LLOME\par}
+\vspace{6pt}
+{\large Andrew Zhang [solo]}\par
+{\small Machine Learning \& High-Dimensional Data Mining \enspace$\cdot$\enspace December 2026}
+\end{center}
+\begin{abstract}\noindent
+Language models can generate many more candidate edits than a limited evaluation budget can score. We test whether adapting the covariance of a Gaussian search over ranking weights improves the best candidate found by Language Model Optimization with Margin Expectation (LLOME). On a released Ehrlich benchmark, six paired runs with 30,000 evaluations each reached average best scores of 0.571 with isotropic search and 0.539 with learned diagonal covariance. Feasibility-aware ranking raised mean score per query from 0.221 to 0.334 relative to the original fixed Gaussian, with gains in all six paired follow-up runs. The corresponding gain in best score was 0.044 (95\% interval $[-0.094,0.148]$). A fourfold increase in editor size also gave mixed results. On 12 panels of historical binding measurements, learning the covariance added 0.00039 to the best score over fixed search, with an interval spanning zero. The evidence supports better use of evaluation calls through feasibility-aware ranking. It does not establish a final-score advantage from covariance learning.
+\end{abstract}
+
+\section{Introduction}
+A sequence editor may assign high probability to a candidate that violates a constraint. If only a fraction of its proposals can be evaluated, each such candidate can displace a feasible one. The ranking used to spend an evaluation budget can therefore matter as much as the editor that proposes the candidates.
+
+\citet{chen} introduced LLOME, which alternates training a sequence editor on scored examples with generating and ranking new edits without access to their true scores. On the Ehrlich $f_2$ benchmark, their margin-based variant (LLOME-MargE) achieved the lowest regret among the solvers they compared. They also documented cases in which model likelihood ranked edits poorly by true reward. Their small-model experiment on the $f_2$ benchmark provides a practical setting for studying that mismatch. A 226K-parameter editor was competitive through about 22,000 evaluations before its performance plateaued \citep[Appendix A.9]{chen}.
+
+We retain the two-loop design and intervene at candidate selection. The inner search adjusts eight weights, each attached to a feature of a completed edit. It tries new weights against scores predicted from past evaluations, so these trials spend none of the evaluation budget. The outer loop continues to train the editor on scored examples. The primary hypothesis is that some ranking controls are consistently more informative than others. If the useful directions persist, a Gaussian that explores them more broadly should discover a higher-scoring string than an isotropic Gaussian at the same budget. We also test whether modeling the chance that an edit is feasible can raise the average return per call, even if the best discovery remains unchanged. We define \emph{optimization performance} by the best true score found at the final budget and \emph{query efficiency} by the average true score per call and the fraction of feasible calls. These measures separate a rare discovery from the quality of a typical evaluation.
+
+\newpage
+\section{Methodology}
+\subsection{Benchmark and replication scope}
+Each Ehrlich $f_2$ candidate contains 32 symbols drawn from an alphabet of 32. A string with any forbidden adjacent pair is infeasible. For a feasible string the evaluator finds the best partial match to each of four spaced patterns of length four and multiplies the match fractions. The maximum is one. The genetic algorithm from the released implementation produced 10,000 starting trials on instance 50494, including 1,059 distinct strings and a best score of 0.09375 \citep{release}. Every held-out run uses that same archive.
+
+\noindent\begin{minipage}{\linewidth}
+\captionof{table}{Replication scope on Ehrlich $f_2$. The middle column describes the supervised fine-tuning (SFT) configuration unless otherwise stated. MargE is a separate outer-loop objective in \citet{chen}.}\label{tab:scope}
+\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}YY@{}}
+\toprule
+Component & Chen et al.\ (2025) and release & Present experiment\\
+\midrule
+Evaluation budget & 10,000 genetic trials, then ten batches of 2,000 & Same instance, archive protocol, and nominal evaluation budget\\
+Editor training & Pythia-2.8B in main runs. A separate 226K editor used MargE. & 227,904 trainable parameters. Supervised fine-tuning on nearby improving edits.\\
+Generation & Up to ten refinement stages. Released SFT configuration requests 200 starting chains. & Ten stages with 80 chains and ten children per chain at each stage. Fixed decoding temperatures.\\
+Candidate selection & Model likelihood guides iterative refinement. & Likelihood control, fixed Gaussian ranking, or adaptive Gaussian ranking.\\
+\bottomrule
+\end{tabularx}\end{minipage}
+\subsection{Editor training and candidate selection}
+At the start of each round, a two-layer causal transformer trains on observed pairs of strings no more than eight symbols apart, with the higher-scoring string as the target. Round one uses the genetic archive. Each later round continues from the existing weights and trains on the preceding round's evaluated batch. Each round uses 96 gradient updates on minibatches of 32 pairs. Given a complete parent, the editor emits a child one symbol at a time, conditioning on the parent and the previously emitted symbols. At each position, adding two to the parent symbol's logit makes copying more likely and encourages small edits.
+
+The search draws 80 parents from the 200 best distinct observations. Each parent produces ten complete children. The highest-ranked child from each family becomes a parent at the next stage. After ten stages, a weighted draw selects 2,000 candidates from the pooled 8,000 proposals for true evaluation. All distinct unseen candidates are eligible. When fewer than 2,000 are available, repeats also become eligible and consume calls. Search weights govern both within-family advancement and the final draw. The editor learns only after the batch receives true scores. Table~\ref{tab:scope} identifies which parts of this workflow reproduce the released setup.
+
+\subsection{Gaussian search over ranking weights}
+For candidate $i$, let $\ell_i$ denote its mean log likelihood per symbol given its parent, standardized across the pool. Let $z_i\in\R^8$ denote its standardized descriptors, clipped to $[-4,4]$. A weight vector $\theta$ changes which candidates receive sampling probability. For a standardized predicted utility $\hat r_i$, we maximize the expected utility under those probabilities,
+\begin{equation}
+ p_\theta(i)=\frac{\exp(\ell_i+z_i^\top\theta)}
+                   {\sum_j\exp(\ell_j+z_j^\top\theta)},\qquad
+ F(\theta)=\sum_i p_\theta(i)\hat r_i .
+ \label{eq:utility}
+\end{equation}
+Setting $\theta=0$ recovers likelihood ranking. Positive weights give more probability to candidates with larger values of the corresponding features.
+
+\newpage
+In the initial Gaussian comparison, the eight descriptors are fixed projections of symbol frequencies. A ridge regression fits utility from symbol counts and pair counts at lags one to three, using all previously observed distinct strings. It assigns infeasible observations a training target of $-0.05$.
+
+Both Gaussian policies start each candidate pool at center $\mu=0$ and covariance shape $C=I$. Write $F_{\sigma,C}(\mu)=\E_{v\sim\mathcal N(0,C)}F(\mu+\sigma v)$. With $m=8$ independent directions, the update compares predicted utility at opposite perturbations of the same center,
+\begin{equation}
+ h=\frac{1}{2m\sigma}\sum_{j=1}^{m}
+ \left[F(\mu+\sigma v_j)-F(\mu-\sigma v_j)\right]v_j,\qquad
+ \mu\leftarrow\Pi_{\|\cdot\|_2\leq 3}(\mu+\eta h).
+ \label{eq:mean}
+\end{equation}
+When $C=I$, $h$ is an unbiased estimate of the gradient of the Gaussian-smoothed objective. With a fixed current covariance, $\E[h]=C\nabla F_{\sigma,C}(\mu)$. Both policies take eight steps with $\sigma=0.35$, hence 128 inexpensive evaluations of $F$ per fit. The fitted center then ranks candidates through Eq.~\eqref{eq:utility}. None of these trial weight settings consumes a true evaluation.
+
+The \emph{fixed} policy holds $C=I$. The \emph{learned} policy averages recent directions $a\leftarrow0.55a+0.45 h/\|h\|_2$ and sets $u=a/\|a\|_2$, starting with $a=0$ and leaving zero vectors at zero when normalizing. It updates
+\begin{equation}
+ T=0.5I+0.5d\,\mathrm{diag}(u_1^2,\ldots,u_d^2),\qquad
+ C\leftarrow0.5C+0.5T,\qquad C\leftarrow dC/\mathrm{tr}(C),\quad d=8 .
+ \label{eq:covariance}
+\end{equation}
+Controls associated with repeated improvements receive larger perturbations. Shrinkage toward equal variances protects exploration along the other coordinates. Normalizing the trace gives both policies the same total exploration variance. Distribution adaptation has precedents in natural evolution strategies \citep{wierstra}. Equation~\eqref{eq:covariance} specifies the diagonal update evaluated here. On a fixed pool, Eq.~\eqref{eq:utility} also admits an analytic gradient. An exact-gradient comparison would test the cost of estimating the direction by sampling.
+
+\subsection{Selection of the variant and evaluation protocol}
+We screened three covariance choices on 16 frozen proposal pools drawn from four development seeds on a separate Ehrlich instance. At the same $\sigma=0.35$ and $\eta=0.4$, the mean best score in a batch of 32 was 0.05423 for isotropic search, 0.05704 for the diagonal update, and 0.05063 for a correlated update. We retained the diagonal rule and fixed its settings before the six-seed comparison on the released instance (seeds 401--406). A frozen pool tests selection once. A ten-round run also tests how each selection changes the data used to train the next editor.
+
+The first score predictor ranked candidates weakly on held-out proposal pools. A second experiment therefore fitted feasibility and fitness separately. The feasibility estimate $q_i$ treats adjacent pairs seen in feasible strings as legal. An infeasible observation that contains a single unresolved pair identifies that pair as illegal. Each distinct pair still unresolved contributes a factor of 0.60 to $q_i$. A ridge model trained on feasible observations predicts conditional fitness $s_i$ from symbol, pair, and spaced-triple counts. The resulting utility is $q_i s_i-(1-q_i)0.05$. Two ranking controls now weight $q_i$ and $s_i$. The other six weight projections of symbol frequencies. Development data selected the 0.60 factor and a larger center step, $\eta=1.0$.
+
+On seeds 501--506 we compared likelihood only, original fixed Gaussian, feasibility-aware fixed Gaussian, and feasibility-aware learned Gaussian. Within either predictor, comparing fixed with learned isolates covariance adaptation. Comparing the two fixed methods assesses the predictor, descriptors, and center step together. The primary endpoint is the best score found in 30,000 trials. On $f_2$, a best score of $b$ corresponds to final simple regret $1-b$. For mean score per evaluation we count an infeasible call as zero. The 95\% percentile intervals resample whole paired seeds, conditional on the shared instance and genetic start.
+
+\newpage
+\section{Results}
+\subsection{Covariance adaptation at a fixed evaluation budget}
+The genetic algorithm by itself reached 0.09375 after 30,000 trials. All three editor policies improved substantially on that reference. With the original predictor, likelihood ranking and fixed Gaussian search reached nearly identical mean final best scores (0.5703 and 0.5710). Adaptive search reached 0.5391. Its paired difference from fixed was $-0.0319$ (95\% interval $[-0.2188,0.1289]$), with two wins, two ties, and two losses. The trajectories were similar through much of the budget (Fig.~\ref{fig:original}).
+\plotfigure{trajectory-original}{Best true Ehrlich score found so far, averaged over paired seeds 401--406. Each curve connects the shared warm start and all ten batch endpoints. Symbols are staggered for visibility. Higher is better.}{fig:original}
+
+\subsection{Feasibility-aware selection}
+With equal variances, the revised ranking raised mean score per call by 0.1124 (95\% interval $[0.0818,0.1429]$) over the original fixed policy, with gains on all six fresh seeds. The best score found also rose on average, from 0.6432 to 0.6875, but the paired gain of 0.0443 had an interval spanning zero $[-0.0938,0.1484]$ (Fig.~\ref{fig:aware}). Holding the revised predictor fixed, the paired difference in best score (learned minus fixed) was $-0.1094$ $[-0.2266,0.0313]$. One run improved, one tied, and four declined.
+\plotfigure{trajectory-feasibility}{Best true score found so far, averaged over paired seeds 501--506 at the warm start and all ten batch endpoints. Symbols are staggered. Original fixed uses the first predictor. Both feasibility-aware policies use the revised predictor, descriptors, and center step.}{fig:aware}
+
+A single-seed check with MargE after round one gave best scores of 1.000 for likelihood, 0.5625 for fixed, and 0.7500 for learned ranking. The ordering at seed 401 leaves the average effect of outer-loop training unresolved.
+
+\newpage
+\noindent\begin{minipage}{\linewidth}
+\captionof{table}{Search outcomes on the released Ehrlich instance. Entries are means across six paired runs within each cohort. The last two columns summarize all 20,000 post-initialization calls per run.}\label{tab:endpoints}
+\small\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & Final best & Score per call & Feasible (\%)\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Original predictor, seeds 401--406}}\\
+Likelihood only                   & 0.5703 & 0.1920 & 71.58\\
+Fixed Gaussian                    & 0.5710 & 0.2091 & 75.27\\
+Learned Gaussian                  & 0.5391 & 0.2136 & 76.34\\[2pt]
+\multicolumn{4}{@{}l}{\textit{Feasibility comparison, seeds 501--506}}\\
+Likelihood only                   & 0.6016 & 0.1828 & 71.59\\
+Original fixed Gaussian           & 0.6432 & 0.2214 & 75.55\\
+Feasibility-aware fixed Gaussian  & 0.6875 & 0.3338 & 90.87\\
+Feasibility-aware learned Gaussian & 0.5781 & 0.3184 & 91.76\\
+\bottomrule\end{tabular*}\end{minipage}\par\smallskip
+
+The revised fixed policy gained 15.32 percentage points in feasibility over the original fixed policy $[13.76,17.03]$ (Table~\ref{tab:endpoints}). It obtained about 1,817 feasible strings per 2,000 calls, compared with 1,432 for likelihood ranking. Learning the variances raised the feasible share slightly further, yet the mean return per call fell from 0.3338 to 0.3184. A ranking can favor valid edits and still miss higher-scoring ones.
+
+\subsection{Editor capacity and proposal diversity}
+We increased the editor from 227,904 to 898,176 parameters by doubling width (96 to 192), attention heads (4 to 8), and feed-forward width (256 to 512), keeping two layers. Both editors received the same 960 training steps and 30,000 evaluation calls. We chose seeds 501--503 before measuring the larger editor. For every selection policy, the larger editor won on one seed, tied on one, and lost on one (Fig.~\ref{fig:size}). Mean final best held at 0.625 for likelihood ranking, rose from 0.625 to 0.708 for feasibility-aware fixed search, and fell from 0.531 to 0.469 for feasibility-aware learned search.
+\plotfigure{editor-size}{Within-seed change in final best score after increasing editor capacity. Each point is the 898,176-parameter endpoint minus the 227,904-parameter endpoint under the same policy. Zero denotes a tie. Both Gaussian policies include feasibility awareness.}{fig:size}
+
+Mean elapsed time per run across policies was 99--102\,s for the small editor and 188--205\,s for the larger one on the Mac CPU, with some jobs running concurrently. Two larger-model runs repeated 3,840 and 5,802 queries. Learning the variances with the wider editor yielded 0.311 per paid call and 0.297 per distinct new string, versus 0.305 on either measure with the small editor. The small editor thus cost less to run without a consistent loss in best score.
+
+In a separate Mac GPU pilot, Pythia-2.8B trained with adapters on 96 pairs and produced 298 distinct novel strings in 384 completions. Across 20 draws of 32 from that one pool, the mean best was 0.1031 for likelihood and 0.1406 for either feasibility-aware Gaussian.
+
+\newpage
+\subsection{Selection from historical molecular measurements}
+\citet{chen} used TFBind8 to compare genetic algorithm configurations across measured and synthetic benchmarks. We use the measured SIX6 binding scores distributed through Design-Bench \citep{trabucco} to study the selection policy on a fixed catalog. Each trial starts with 48 revealed records and draws six batches of 12 further records. These 120 lookups reveal existing scores. No sequence editor is involved. A ridge model fitted to revealed records supplies the baseline sampling weights. The Gaussian policies adjust six weights on recorded features.
+
+In a matched comparison, the same 2,048 records and 20 paired starts received either archived measurements or artificial scores based on distance to two peaks in feature space. Under artificial scoring, the best score increased from 0.8519 for baseline selection to 0.8818 for fixed search, a paired gain of 0.0298 $[0.0104,0.0534]$. Under measured scoring, the corresponding values were 0.9416 and 0.9467, a gain of 0.0052 $[-0.0141,0.0260]$. The benefit was less clear with measured labels. The two scoring rules have different scales and different room for improvement. The learned policy tied fixed search on the final best at every start under both scoring rules.
+\plotfigure{archived-score-comparison}{Paired mean differences in the highest score revealed within 120 lookups. The first two rows use the same records and resample 20 paired starts. The artificial score uses its own scale. The third row resamples 12 panels with eight starts each. Bars are 95\% bootstrap intervals.}{fig:measured}
+
+The single-panel test used an earlier Gaussian update that learned coordinate scales directly. For an independent check, we fixed the diagonal rule from Eq.~\eqref{eq:covariance} at its original synthetic settings and applied it to 12 fresh, disjoint panels of 2,048 records each. The original panel and equivalent records were excluded. Fixed search reached 0.95236, versus 0.94546 for baseline, a difference of $+0.00690$ $[0.00195,0.01257]$. Adaptive search reached 0.95275, a further $+0.00039$ $[-0.00302,0.00355]$ (Fig.~\ref{fig:measured}). Across independent panels, fixed search recovered slightly higher-scoring records than the catalog baseline. The added value of adapting covariance remains uncertain.
+
+\section{Discussion}
+The search objective in Eq.~\eqref{eq:utility} rewards high \emph{average predicted} utility. The primary evaluation rewards the \emph{best observed} string over a complete run. A policy can make better choices for the average call without changing the rare best discovery. A diagnostic on 64 frozen pools measured how well the policies used a single selection opportunity. Separating feasibility from fitness raised mean rank correlation between predicted and actual utility from 0.119 to 0.595. With that predictor, the learned rule increased the mean true best of a single batch of 32 from 0.10033 to 0.10112. The full-budget study gave no corresponding advantage. In a live run, each selected batch changes the next training set. The diagnostic also used a different editor, only 256 initial examples and 32 queries per batch. Those differences prevent us from attributing the outcome to retraining alone.
+
+\newpage
+\subsection{Generality and testable extensions}
+All full-budget synthetic comparisons share one puzzle and one genetic start. The intervals quantify variation across search and training seeds on that instance. They do not measure variation across puzzles. The feasibility-aware method also changes three components together. A follow-up could cross the original and revised predictors, descriptors, and center steps on independently generated Ehrlich instances. Each comparison would then change only one component at a time. We predict that transition information will account for much of the increase in feasible calls, particularly on instances with more restrictive adjacency rules. Such a study would reveal when the extra predictor is worth fitting.
+
+A second extension concerns the optimization target. Most candidates in a high-utility pool can be feasible yet similar to designs already tested. In a diagnostic rerun of the wider fixed policy (seed 502), reserving a slot for every available unseen string before allowing repeats increased the number of distinct new designs from 16,160 to 19,544. The first eight batches matched exactly and both runs finished at 0.5625. A follow-up could vary novelty protection and compare mean predicted utility against an objective that weights the best few predicted candidates more heavily. We predict novelty protection will increase distinct coverage when proposals collapse. A gain in final best score would additionally require the predictor to rank the upper tail accurately. Recording both endpoints would identify whether diversity or ranking remains the limiting factor.
+
+\section{Conclusion}
+We implemented a fixed isotropic Gaussian search in LLOME's inner loop and extended it to learn eight coordinate variances from successful perturbations, holding total variance and evaluation budget fixed. The learned distribution is a methodological extension. On the prespecified endpoint, it produced no demonstrated performance improvement over isotropic search on the released puzzle or the independent measured panels. The reproducible gain on the synthetic task came from feasibility-aware selection. The fixed policy sent more valid designs for evaluation and obtained a higher mean score per call on every paired follow-up run. The feasibility-aware fixed policy therefore provides a stronger reference for measuring future gains in the best true score at equal cost.
+
+\paragraph{Code and data availability.} The accompanying \texttt{Code-and-Results.zip} contains the frozen settings, source code, and scored records. In the extracted repository, \texttt{scaled/run.py} trains the editor and evaluates each batch, and \texttt{scaled/search\_policy.py} fits the Gaussian ranking controls. To inspect Table~\ref{tab:endpoints}, start with \texttt{scaled/heldout/summary.json} and the matched follow-up in \texttt{scaled/size-study/plain-comparison.json}. The README gives the commands to verify the saved results, retrain on CPU, and rebuild the figures. OpenAI Codex assisted with experimental design, implementation, execution, figures, and manuscript preparation.
+
+\renewcommand{\refname}{References}
+\begin{small}
+\begin{thebibliography}{4}
+\bibitem[Chen et al.(2025)]{chen} Chen, A., Stanton, S.\,D., Ding, F., Alberstein, R.\,G., Watkins, A.\,M., Bonneau, R., Gligorijević, V., Cho, K., and Frey, N.\,C. (2025). \href{https://proceedings.mlr.press/v267/chen25bg.html}{Generalists vs.\ specialists: Evaluating LLMs on highly-constrained biophysical sequence optimization tasks}. \emph{Proceedings of ICML}, 267, 9029--9072. \href{https://arxiv.org/abs/2410.22296v1}{First circulated in 2024}.
+\bibitem[Prescient Design(2025)]{release} Prescient Design (2025). \href{https://github.com/prescient-design/llome/tree/c15ef89dba98193110eda2b000c9cd30a73f3fd3}{LLOME software and configurations} and \href{https://github.com/prescient-design/holo-bench/tree/a58d03ed7edfadb56f88483b3444b8d8fede6a95}{holo-bench implementation of Ehrlich functions}. Archived revisions used in this study.
+\bibitem[Trabucco et al.(2022)]{trabucco} Trabucco, B., Geng, X., Kumar, A., and Levine, S. (2022). \href{https://proceedings.mlr.press/v162/trabucco22a.html}{Design-Bench: Benchmarks for data-driven offline model-based optimization}. \emph{Proceedings of ICML}, 162, 21658--21676.
+\bibitem[Wierstra et al.(2014)]{wierstra} Wierstra, D., Schaul, T., Glasmachers, T., Sun, Y., Peters, J., and Schmidhuber, J. (2014). \href{https://www.jmlr.org/papers/v15/wierstra14a.html}{Natural evolution strategies}. \emph{Journal of Machine Learning Research}, 15, 949--980.
+\end{thebibliography}
+\end{small}
+\end{document}

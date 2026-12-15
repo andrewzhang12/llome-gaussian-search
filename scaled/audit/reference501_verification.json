@@ -1,0 +1,17 @@
+{
+  "complete_runs": 6,
+  "new_paid_records_rescored": 120000,
+  "warm_raw": 10000,
+  "warm_unique": 1059,
+  "warm_best": 0.09375,
+  "by_method": {
+    "fixed": {
+      "endpoint": 0.6432291666666666,
+      "averaged_round_best": 0.4679036458333334,
+      "auc": 0.4404296875,
+      "feasible": 0.7555000000000001,
+      "average_batch_zero_invalid": 0.22139928385416666,
+      "unique_total": 21059.0
+    }
+  }
+}

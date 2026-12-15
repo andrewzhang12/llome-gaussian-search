@@ -1,0 +1,49 @@
+{
+  "configs": {
+    "fixed": {
+      "mode": "fixed",
+      "scale": 0.35,
+      "step": 0.4
+    },
+    "learned": {
+      "mode": "diagonal",
+      "scale": 0.35,
+      "step": 0.4
+    }
+  },
+  "means": {
+    "baseline": 0.9454573467373848,
+    "fixed": 0.9523561969399452,
+    "learned": 0.9527454289297262
+  },
+  "fixed minus baseline": {
+    "mean": 0.006898850202560425,
+    "panel_boot_95": [
+      0.001945508721595009,
+      0.012573221465572713
+    ],
+    "wins": 35,
+    "ties": 43,
+    "losses": 18
+  },
+  "learned minus fixed": {
+    "mean": 0.0003892319897810618,
+    "panel_boot_95": [
+      -0.0030171833001077174,
+      0.003546606951082745
+    ],
+    "wins": 19,
+    "ties": 61,
+    "losses": 16
+  },
+  "learned minus baseline": {
+    "mean": 0.007288082192341487,
+    "panel_boot_95": [
+      0.002093778628235062,
+      0.011919531474510825
+    ],
+    "wins": 32,
+    "ties": 42,
+    "losses": 22
+  }
+}

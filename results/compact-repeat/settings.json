@@ -1,0 +1,18 @@
+{
+  "output": "results/compact-repeat",
+  "seeds": [
+    77,
+    88,
+    99,
+    110,
+    121,
+    132
+  ],
+  "task_seed": 123,
+  "length": 16,
+  "alphabet": 8,
+  "rounds": 6,
+  "steps": 45,
+  "batch": 16,
+  "initial": 64
+}

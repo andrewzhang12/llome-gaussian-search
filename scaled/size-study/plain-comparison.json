@@ -1,0 +1,441 @@
+{
+  "scope": "Secondary, matched ordinary-likelihood reference for the small-model study. Seeds 501-503 also appear in the prespecified three-seed size study. Seeds 504-506 extend only this ordinary-editor comparison.",
+  "seeds": [
+    501,
+    502,
+    503,
+    504,
+    505,
+    506
+  ],
+  "likelihood_paid_records_rescored": 120000,
+  "likelihood_distinct_new_strings_by_seed": [
+    20000,
+    20000,
+    20000,
+    20000,
+    20000,
+    20000
+  ],
+  "method_means": {
+    "likelihood": {
+      "endpoint": 0.6015625,
+      "normalized_area": 0.387890625,
+      "new_mean": 0.18281116572519143,
+      "feasible": 0.7159333333333332
+    },
+    "original-fixed": {
+      "endpoint": 0.6432291666666666,
+      "normalized_area": 0.4404296875,
+      "new_mean": 0.2213992833470305,
+      "feasible": 0.7555000000000001
+    },
+    "feasibility-fixed": {
+      "endpoint": 0.6875,
+      "normalized_area": 0.486328125,
+      "new_mean": 0.3338368159408371,
+      "feasible": 0.9086916666666666
+    },
+    "feasibility-learned": {
+      "endpoint": 0.578125,
+      "normalized_area": 0.42519531250000003,
+      "new_mean": 0.318396973858277,
+      "feasible": 0.9176166666666669
+    }
+  },
+  "contrasts": {
+    "original-fixed_minus_likelihood": {
+      "endpoint": {
+        "mean": 0.041666666666666664,
+        "interval": [
+          -0.171875,
+          0.2890625
+        ],
+        "wins": 2,
+        "ties": 2,
+        "losses": 2,
+        "by_seed": [
+          0.0,
+          0.1875,
+          -0.328125,
+          0.578125,
+          -0.1875,
+          0.0
+        ],
+        "exact_pair_permutation_p": 0.875
+      },
+      "normalized_area": {
+        "mean": 0.05253906250000001,
+        "interval": [
+          -0.017382812499999994,
+          0.130859375
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 1,
+        "by_seed": [
+          0.03515625,
+          0.11015625000000001,
+          -0.08906249999999999,
+          0.21328125000000003,
+          0.017578125,
+          0.02812500000000001
+        ],
+        "exact_pair_permutation_p": 0.28125
+      },
+      "new_mean": {
+        "mean": 0.03858811762183905,
+        "interval": [
+          0.006024575481812164,
+          0.07687635150970866
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 1,
+        "by_seed": [
+          0.03208769652992488,
+          0.0570527333766222,
+          -0.019395899213850487,
+          0.12450175788253545,
+          0.02777870707213878,
+          0.009503710083663464
+        ],
+        "exact_pair_permutation_p": 0.09375
+      },
+      "feasible": {
+        "mean": 0.039566666666666694,
+        "interval": [
+          0.024025,
+          0.05540000000000004
+        ],
+        "wins": 6,
+        "ties": 0,
+        "losses": 0,
+        "by_seed": [
+          0.05865000000000009,
+          0.018400000000000083,
+          0.07140000000000002,
+          0.01839999999999986,
+          0.04115000000000002,
+          0.029400000000000093
+        ],
+        "exact_pair_permutation_p": 0.03125
+      }
+    },
+    "feasibility-fixed_minus_likelihood": {
+      "endpoint": {
+        "mean": 0.0859375,
+        "interval": [
+          -0.0390625,
+          0.21875
+        ],
+        "wins": 3,
+        "ties": 2,
+        "losses": 1,
+        "by_seed": [
+          0.0,
+          0.1875,
+          -0.1875,
+          0.328125,
+          0.0,
+          0.1875
+        ],
+        "exact_pair_permutation_p": 0.5
+      },
+      "normalized_area": {
+        "mean": 0.0984375,
+        "interval": [
+          0.03828125000000002,
+          0.173828125
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 1,
+        "by_seed": [
+          0.03046874999999999,
+          0.08437500000000003,
+          -0.002343749999999978,
+          0.26953124999999994,
+          0.08906250000000004,
+          0.11953124999999998
+        ],
+        "exact_pair_permutation_p": 0.0625
+      },
+      "new_mean": {
+        "mean": 0.15102565021564565,
+        "interval": [
+          0.1108757789246738,
+          0.21056445417925718
+        ],
+        "wins": 6,
+        "ties": 0,
+        "losses": 0,
+        "by_seed": [
+          0.11319120805710556,
+          0.10992304459214208,
+          0.10020722355693581,
+          0.29462148826569323,
+          0.13180292919278144,
+          0.15640800762921575
+        ],
+        "exact_pair_permutation_p": 0.03125
+      },
+      "feasible": {
+        "mean": 0.19275833333333336,
+        "interval": [
+          0.17850000000000008,
+          0.20598333333333332
+        ],
+        "wins": 6,
+        "ties": 0,
+        "losses": 0,
+        "by_seed": [
+          0.20220000000000005,
+          0.17079999999999995,
+          0.2118,
+          0.20494999999999997,
+          0.16560000000000008,
+          0.20120000000000016
+        ],
+        "exact_pair_permutation_p": 0.03125
+      }
+    },
+    "feasibility-learned_minus_likelihood": {
+      "endpoint": {
+        "mean": -0.0234375,
+        "interval": [
+          -0.1640625,
+          0.109375
+        ],
+        "wins": 2,
+        "ties": 2,
+        "losses": 2,
+        "by_seed": [
+          0.1875,
+          -0.140625,
+          -0.328125,
+          0.140625,
+          0.0,
+          0.0
+        ],
+        "exact_pair_permutation_p": 1.0
+      },
+      "normalized_area": {
+        "mean": 0.03730468750000001,
+        "interval": [
+          -0.017773437500000006,
+          0.08085937500000001
+        ],
+        "wins": 4,
+        "ties": 0,
+        "losses": 2,
+        "by_seed": [
+          0.11015625000000001,
+          -0.0035156249999999667,
+          -0.07968750000000002,
+          0.06796874999999997,
+          0.06093750000000003,
+          0.06796875000000002
+        ],
+        "exact_pair_permutation_p": 0.3125
+      },
+      "new_mean": {
+        "mean": 0.13558580813308554,
+        "interval": [
+          0.10352825541049242,
+          0.16139023431266344
+        ],
+        "wins": 6,
+        "ties": 0,
+        "losses": 0,
+        "by_seed": [
+          0.15050371531397103,
+          0.11171425879001617,
+          0.06386113259941342,
+          0.16083808224648236,
+          0.15703379362821582,
+          0.16956386622041464
+        ],
+        "exact_pair_permutation_p": 0.03125
+      },
+      "feasible": {
+        "mean": 0.20168333333333344,
+        "interval": [
+          0.1877833333333335,
+          0.21398333333333341
+        ],
+        "wins": 6,
+        "ties": 0,
+        "losses": 0,
+        "by_seed": [
+          0.18705000000000016,
+          0.21035000000000004,
+          0.22505000000000008,
+          0.21135000000000004,
+          0.17600000000000016,
+          0.20030000000000014
+        ],
+        "exact_pair_permutation_p": 0.03125
+      }
+    }
+  },
+  "by_seed": {
+    "501": {
+      "likelihood": {
+        "endpoint": 0.5625,
+        "normalized_area": 0.36796875,
+        "new_mean": 0.18247441444545984,
+        "feasible": 0.7110999999999998
+      },
+      "original-fixed": {
+        "endpoint": 0.5625,
+        "normalized_area": 0.403125,
+        "new_mean": 0.21456211097538472,
+        "feasible": 0.7697499999999999
+      },
+      "feasibility-fixed": {
+        "endpoint": 0.5625,
+        "normalized_area": 0.3984375,
+        "new_mean": 0.2956656225025654,
+        "feasible": 0.9132999999999999
+      },
+      "feasibility-learned": {
+        "endpoint": 0.75,
+        "normalized_area": 0.478125,
+        "new_mean": 0.33297812975943086,
+        "feasible": 0.89815
+      }
+    },
+    "502": {
+      "likelihood": {
+        "endpoint": 0.5625,
+        "normalized_area": 0.3703125,
+        "new_mean": 0.17875332087278367,
+        "feasible": 0.7167
+      },
+      "original-fixed": {
+        "endpoint": 0.75,
+        "normalized_area": 0.48046875,
+        "new_mean": 0.23580605424940587,
+        "feasible": 0.7351000000000001
+      },
+      "feasibility-fixed": {
+        "endpoint": 0.75,
+        "normalized_area": 0.4546875,
+        "new_mean": 0.28867636546492575,
+        "feasible": 0.8875
+      },
+      "feasibility-learned": {
+        "endpoint": 0.421875,
+        "normalized_area": 0.366796875,
+        "new_mean": 0.29046757966279985,
+        "feasible": 0.92705
+      }
+    },
+    "503": {
+      "likelihood": {
+        "endpoint": 0.75,
+        "normalized_area": 0.45703125,
+        "new_mean": 0.2268742198124528,
+        "feasible": 0.7091
+      },
+      "original-fixed": {
+        "endpoint": 0.421875,
+        "normalized_area": 0.36796875,
+        "new_mean": 0.2074783205986023,
+        "feasible": 0.7805
+      },
+      "feasibility-fixed": {
+        "endpoint": 0.5625,
+        "normalized_area": 0.4546875,
+        "new_mean": 0.3270814433693886,
+        "feasible": 0.9208999999999999
+      },
+      "feasibility-learned": {
+        "endpoint": 0.421875,
+        "normalized_area": 0.37734375,
+        "new_mean": 0.2907353524118662,
+        "feasible": 0.93415
+      }
+    },
+    "504": {
+      "likelihood": {
+        "endpoint": 0.421875,
+        "normalized_area": 0.34453125,
+        "new_mean": 0.14759374912828208,
+        "feasible": 0.71975
+      },
+      "original-fixed": {
+        "endpoint": 1.0,
+        "normalized_area": 0.5578125,
+        "new_mean": 0.27209550701081753,
+        "feasible": 0.7381499999999999
+      },
+      "feasibility-fixed": {
+        "endpoint": 0.75,
+        "normalized_area": 0.6140625,
+        "new_mean": 0.4422152373939753,
+        "feasible": 0.9247
+      },
+      "feasibility-learned": {
+        "endpoint": 0.5625,
+        "normalized_area": 0.4125,
+        "new_mean": 0.30843183137476443,
+        "feasible": 0.9311
+      }
+    },
+    "505": {
+      "likelihood": {
+        "endpoint": 0.75,
+        "normalized_area": 0.4125,
+        "new_mean": 0.17918886952102184,
+        "feasible": 0.7293499999999999
+      },
+      "original-fixed": {
+        "endpoint": 0.5625,
+        "normalized_area": 0.430078125,
+        "new_mean": 0.20696757659316062,
+        "feasible": 0.7705
+      },
+      "feasibility-fixed": {
+        "endpoint": 0.75,
+        "normalized_area": 0.5015625,
+        "new_mean": 0.3109917987138033,
+        "feasible": 0.89495
+      },
+      "feasibility-learned": {
+        "endpoint": 0.75,
+        "normalized_area": 0.4734375,
+        "new_mean": 0.33622266314923765,
+        "feasible": 0.9053500000000001
+      }
+    },
+    "506": {
+      "likelihood": {
+        "endpoint": 0.5625,
+        "normalized_area": 0.375,
+        "new_mean": 0.18198242057114838,
+        "feasible": 0.7095999999999999
+      },
+      "original-fixed": {
+        "endpoint": 0.5625,
+        "normalized_area": 0.403125,
+        "new_mean": 0.19148613065481185,
+        "feasible": 0.739
+      },
+      "feasibility-fixed": {
+        "endpoint": 0.75,
+        "normalized_area": 0.49453125,
+        "new_mean": 0.33839042820036414,
+        "feasible": 0.9108
+      },
+      "feasibility-learned": {
+        "endpoint": 0.5625,
+        "normalized_area": 0.44296875,
+        "new_mean": 0.351546286791563,
+        "feasible": 0.9099
+      }
+    }
+  },
+  "intervals": "95% percentile bootstrap of six paired search seeds conditional on shared instance and warm start."
+}

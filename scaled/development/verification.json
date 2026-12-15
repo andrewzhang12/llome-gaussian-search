@@ -1,0 +1,16 @@
+{
+  "fixed": {
+    "proxy_expectation": 0.031297325366738515,
+    "condition_number": 1.0,
+    "mean_norm": 0.3383049007623915,
+    "covariance_trace": 8.0,
+    "calls": 128
+  },
+  "learned": {
+    "proxy_expectation": 0.034501879819449355,
+    "condition_number": 6.2908510335875,
+    "mean_norm": 0.4646602870762815,
+    "covariance_trace": 8.0,
+    "calls": 128
+  }
+}

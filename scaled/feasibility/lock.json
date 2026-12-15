@@ -1,0 +1,15 @@
+{
+  "unknown_prior": 0.6,
+  "step": 1.0,
+  "scale": 0.35,
+  "modes": [
+    "fixed",
+    "diagonal"
+  ],
+  "dev_seeds": [
+    201,
+    202,
+    203,
+    204
+  ]
+}

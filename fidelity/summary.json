@@ -1,0 +1,499 @@
+{
+  "scope": "Reduced SFT-style baseline. Shared budgeting protocol across two shape settings. Task seed fixed at 0 for each shape. Independent run seeds change initial data, model and sampling.",
+  "sources": {
+    "authors_config": "https://github.com/prescient-design/llome/blob/c15ef89dba98193110eda2b000c9cd30a73f3fd3/config/pipeline_sft_f2.yaml",
+    "scoring": "https://github.com/prescient-design/holo-bench/tree/a58d03ed7edfadb56f88483b3444b8d8fede6a95",
+    "paper": "https://arxiv.org/html/2410.22296v5"
+  },
+  "settings": {
+    "initial": 64,
+    "rounds": 4,
+    "new_labels_per_round": 12,
+    "top_parents": 8,
+    "branches": 4,
+    "refinement_depth": 2,
+    "optimizer_steps_per_fit": 20,
+    "shapes": {
+      "reduced": [
+        16,
+        8,
+        2,
+        3,
+        3
+      ],
+      "f2_dimensions": [
+        32,
+        32,
+        4,
+        4,
+        4
+      ]
+    },
+    "seeds": [
+      101,
+      202,
+      303
+    ]
+  },
+  "runs": [
+    {
+      "condition": "reduced",
+      "seed": 101,
+      "parameters": 227816,
+      "initial_unique": 64,
+      "initial_positive": 44,
+      "initial_feasible": 64,
+      "initial_best": 0.6666666865348816,
+      "initial_score_histogram": {
+        "0.0": 20,
+        "0.11111112": 3,
+        "0.22222224": 18,
+        "0.33333334": 10,
+        "0.44444448": 7,
+        "0.6666667": 6
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 8,
+          "positive": 6,
+          "best_so_far": 0.6666666865348816,
+          "training": {
+            "pairs": 232,
+            "fit_kind": "improving-pairs",
+            "loss": 0.6351683735847473
+          }
+        },
+        {
+          "round": 2,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 12,
+          "positive": 12,
+          "best_so_far": 0.6666666865348816,
+          "training": {
+            "pairs": 276,
+            "fit_kind": "improving-pairs",
+            "loss": 0.5054715871810913
+          }
+        },
+        {
+          "round": 3,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 11,
+          "positive": 11,
+          "best_so_far": 1.0,
+          "training": {
+            "pairs": 312,
+            "fit_kind": "improving-pairs",
+            "loss": 0.42194864153862
+          }
+        },
+        {
+          "round": 4,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 11,
+          "positive": 11,
+          "best_so_far": 1.0,
+          "training": {
+            "pairs": 360,
+            "fit_kind": "improving-pairs",
+            "loss": 0.31988468766212463
+          }
+        }
+      ],
+      "final_best": 1.0,
+      "gain": 0.3333333134651184,
+      "new_feasible": 42,
+      "new_positive": 40,
+      "elapsed_seconds": 1.0038942089304328
+    },
+    {
+      "condition": "reduced",
+      "seed": 202,
+      "parameters": 227816,
+      "initial_unique": 64,
+      "initial_positive": 45,
+      "initial_feasible": 64,
+      "initial_best": 1.0,
+      "initial_score_histogram": {
+        "0.0": 19,
+        "0.11111112": 1,
+        "0.22222224": 14,
+        "0.33333334": 13,
+        "0.44444448": 10,
+        "0.6666667": 6,
+        "1.0": 1
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 10,
+          "positive": 5,
+          "best_so_far": 1.0,
+          "training": {
+            "pairs": 234,
+            "fit_kind": "improving-pairs",
+            "loss": 0.7658812403678894
+          }
+        },
+        {
+          "round": 2,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 12,
+          "positive": 10,
+          "best_so_far": 1.0,
+          "training": {
+            "pairs": 276,
+            "fit_kind": "improving-pairs",
+            "loss": 0.506464421749115
+          }
+        },
+        {
+          "round": 3,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 12,
+          "positive": 11,
+          "best_so_far": 1.0,
+          "training": {
+            "pairs": 316,
+            "fit_kind": "improving-pairs",
+            "loss": 0.4188152849674225
+          }
+        },
+        {
+          "round": 4,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 12,
+          "positive": 12,
+          "best_so_far": 1.0,
+          "training": {
+            "pairs": 367,
+            "fit_kind": "improving-pairs",
+            "loss": 0.31182995438575745
+          }
+        }
+      ],
+      "final_best": 1.0,
+      "gain": 0.0,
+      "new_feasible": 46,
+      "new_positive": 38,
+      "elapsed_seconds": 0.510499625466764
+    },
+    {
+      "condition": "reduced",
+      "seed": 303,
+      "parameters": 227816,
+      "initial_unique": 64,
+      "initial_positive": 43,
+      "initial_feasible": 64,
+      "initial_best": 0.6666666865348816,
+      "initial_score_histogram": {
+        "0.0": 21,
+        "0.11111112": 1,
+        "0.22222224": 15,
+        "0.33333334": 9,
+        "0.44444448": 12,
+        "0.6666667": 6
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 10,
+          "positive": 4,
+          "best_so_far": 0.6666666865348816,
+          "training": {
+            "pairs": 232,
+            "fit_kind": "improving-pairs",
+            "loss": 0.7950729727745056
+          }
+        },
+        {
+          "round": 2,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 12,
+          "positive": 10,
+          "best_so_far": 0.6666666865348816,
+          "training": {
+            "pairs": 280,
+            "fit_kind": "improving-pairs",
+            "loss": 0.563926637172699
+          }
+        },
+        {
+          "round": 3,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 11,
+          "positive": 11,
+          "best_so_far": 0.6666666865348816,
+          "training": {
+            "pairs": 312,
+            "fit_kind": "improving-pairs",
+            "loss": 0.43385839462280273
+          }
+        },
+        {
+          "round": 4,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 11,
+          "positive": 11,
+          "best_so_far": 1.0,
+          "training": {
+            "pairs": 320,
+            "fit_kind": "improving-pairs",
+            "loss": 0.25289955735206604
+          }
+        }
+      ],
+      "final_best": 1.0,
+      "gain": 0.3333333134651184,
+      "new_feasible": 44,
+      "new_positive": 36,
+      "elapsed_seconds": 0.510436125099659
+    },
+    {
+      "condition": "f2_dimensions",
+      "seed": 101,
+      "parameters": 236288,
+      "initial_unique": 64,
+      "initial_positive": 62,
+      "initial_feasible": 64,
+      "initial_best": 0.03125,
+      "initial_score_histogram": {
+        "0.0": 2,
+        "0.00390625": 16,
+        "0.0078125": 26,
+        "0.01171875": 3,
+        "0.015625": 13,
+        "0.03125": 4
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 1,
+          "positive": 1,
+          "best_so_far": 0.03125,
+          "training": {
+            "pairs": 240,
+            "fit_kind": "improving-pairs",
+            "loss": 2.284956693649292
+          }
+        },
+        {
+          "round": 2,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 1,
+          "positive": 1,
+          "best_so_far": 0.03125,
+          "training": {
+            "pairs": 288,
+            "fit_kind": "improving-pairs",
+            "loss": 1.7451224327087402
+          }
+        },
+        {
+          "round": 3,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 5,
+          "positive": 5,
+          "best_so_far": 0.03125,
+          "training": {
+            "pairs": 336,
+            "fit_kind": "improving-pairs",
+            "loss": 1.1659576892852783
+          }
+        },
+        {
+          "round": 4,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 10,
+          "positive": 9,
+          "best_so_far": 0.03125,
+          "training": {
+            "pairs": 384,
+            "fit_kind": "improving-pairs",
+            "loss": 1.02130925655365
+          }
+        }
+      ],
+      "final_best": 0.03125,
+      "gain": 0.0,
+      "new_feasible": 17,
+      "new_positive": 16,
+      "elapsed_seconds": 1.166191166266799
+    },
+    {
+      "condition": "f2_dimensions",
+      "seed": 202,
+      "parameters": 236288,
+      "initial_unique": 64,
+      "initial_positive": 62,
+      "initial_feasible": 64,
+      "initial_best": 0.0625,
+      "initial_score_histogram": {
+        "0.0": 2,
+        "0.00390625": 17,
+        "0.0078125": 24,
+        "0.01171875": 3,
+        "0.015625": 14,
+        "0.03125": 3,
+        "0.0625": 1
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 0,
+          "positive": 0,
+          "best_so_far": 0.0625,
+          "training": {
+            "pairs": 243,
+            "fit_kind": "improving-pairs",
+            "loss": 2.266134262084961
+          }
+        },
+        {
+          "round": 2,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 4,
+          "positive": 4,
+          "best_so_far": 0.0625,
+          "training": {
+            "pairs": 291,
+            "fit_kind": "improving-pairs",
+            "loss": 1.7328695058822632
+          }
+        },
+        {
+          "round": 3,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 7,
+          "positive": 7,
+          "best_so_far": 0.0625,
+          "training": {
+            "pairs": 339,
+            "fit_kind": "improving-pairs",
+            "loss": 1.1575138568878174
+          }
+        },
+        {
+          "round": 4,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 10,
+          "positive": 10,
+          "best_so_far": 0.0625,
+          "training": {
+            "pairs": 387,
+            "fit_kind": "improving-pairs",
+            "loss": 0.9582198262214661
+          }
+        }
+      ],
+      "final_best": 0.0625,
+      "gain": 0.0,
+      "new_feasible": 21,
+      "new_positive": 21,
+      "elapsed_seconds": 1.151130416430533
+    },
+    {
+      "condition": "f2_dimensions",
+      "seed": 303,
+      "parameters": 236288,
+      "initial_unique": 64,
+      "initial_positive": 61,
+      "initial_feasible": 64,
+      "initial_best": 0.03125,
+      "initial_score_histogram": {
+        "0.0": 3,
+        "0.00390625": 12,
+        "0.0078125": 31,
+        "0.01171875": 2,
+        "0.015625": 12,
+        "0.0234375": 1,
+        "0.03125": 3
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 1,
+          "positive": 1,
+          "best_so_far": 0.03125,
+          "training": {
+            "pairs": 243,
+            "fit_kind": "improving-pairs",
+            "loss": 2.2056362628936768
+          }
+        },
+        {
+          "round": 2,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 4,
+          "positive": 4,
+          "best_so_far": 0.03125,
+          "training": {
+            "pairs": 291,
+            "fit_kind": "improving-pairs",
+            "loss": 1.555956482887268
+          }
+        },
+        {
+          "round": 3,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 8,
+          "positive": 8,
+          "best_so_far": 0.03125,
+          "training": {
+            "pairs": 338,
+            "fit_kind": "improving-pairs",
+            "loss": 1.207868218421936
+          }
+        },
+        {
+          "round": 4,
+          "generated": 64,
+          "queried": 12,
+          "feasible": 8,
+          "positive": 8,
+          "best_so_far": 0.03125,
+          "training": {
+            "pairs": 384,
+            "fit_kind": "improving-pairs",
+            "loss": 0.8478245735168457
+          }
+        }
+      ],
+      "final_best": 0.03125,
+      "gain": 0.0,
+      "new_feasible": 21,
+      "new_positive": 21,
+      "elapsed_seconds": 1.1644722921773791
+    }
+  ]
+}

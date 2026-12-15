@@ -1,0 +1,14 @@
+{
+  "declared_before_medium_endpoints": true,
+  "benchmark": "released Ehrlich f2, objective and GA seed 50494",
+  "seeds": [501,502,503],
+  "seed_rule": "first three previously recorded feasibility-aware comparison seeds",
+  "sizes": {"small":{"width":96,"heads":4,"ffn":256},"medium":{"width":192,"heads":8,"ffn":512}},
+  "primary": "paired within-policy terminal best true score at 30000 nominal evaluations",
+  "additional": ["normalized area under the incumbent curve", "fraction feasible among 20000 new queries", "mean new score with invalid scored zero", "elapsed time"],
+  "policies":["baseline","feasibility-aware fixed","feasibility-aware learned diagonal"],
+  "initial":10000,"outer_rounds":10,"new_per_round":2000,"generated_per_round":8000,
+  "training_steps_per_round":96,"training_batch":32,
+  "constraint":"identical data/query and training-update budgets; computing time allowed to differ",
+  "scope":"one fixed synthetic instance and GA initialization; descriptive three-paired-seed comparison"
+}

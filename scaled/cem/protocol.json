@@ -1,0 +1,15 @@
+{
+  "mode": "numerical abstract-symbol puzzle pools only",
+  "dev_instances": [71, 113],
+  "dev_seeds": [801, 802, 803, 804],
+  "confirm_instance": 50494,
+  "confirm_seeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916],
+  "fixed_sigma_grid": [0.25,0.65,1.25],
+  "fixed_selection": "highest pooled mean true best of 32, smaller sigma breaks ties",
+  "adaptive_sigma": "same as tuned fixed",
+  "gate": "relative pooled mean true best of 32 >= 0.01 AND learned exceeds fixed in at least three of four seeds in EACH development instance",
+  "optimizer": {"iterations":8,"antithetic_pairs_per_iteration":8,"elite_count":5,"center_rate":0.6,"center_radius":3,"covariance_rate":0.5,"isotropic_shrinkage":0.3,"deployment_antithetic_pairs":16},
+  "final_batch_size":32,
+  "batch_repetitions":16,
+  "stopping": "No further design changes. Only a passing development gate permits the single held-out test."
+}

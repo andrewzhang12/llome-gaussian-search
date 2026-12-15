@@ -1,0 +1,371 @@
+{
+  "proposals": 384,
+  "parseable": 331,
+  "novel_distinct": 298,
+  "paid_per_draw": 32,
+  "repeat_draws": 20,
+  "old_best": 0.09375,
+  "elapsed_s": 128.67143991682678,
+  "outcomes": [
+    {
+      "seed": 0,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.5625
+    },
+    {
+      "seed": 0,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.9375
+    },
+    {
+      "seed": 0,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.90625
+    },
+    {
+      "seed": 1,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.5625
+    },
+    {
+      "seed": 1,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.90625
+    },
+    {
+      "seed": 1,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.84375
+    },
+    {
+      "seed": 2,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.5625
+    },
+    {
+      "seed": 2,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.9375
+    },
+    {
+      "seed": 2,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.96875
+    },
+    {
+      "seed": 3,
+      "method": "baseline",
+      "best_new": 0.140625,
+      "feasible": 0.53125
+    },
+    {
+      "seed": 3,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 1.0
+    },
+    {
+      "seed": 3,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.96875
+    },
+    {
+      "seed": 4,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.53125
+    },
+    {
+      "seed": 4,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 1.0
+    },
+    {
+      "seed": 4,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.875
+    },
+    {
+      "seed": 5,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.46875
+    },
+    {
+      "seed": 5,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 1.0
+    },
+    {
+      "seed": 5,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 1.0
+    },
+    {
+      "seed": 6,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.59375
+    },
+    {
+      "seed": 6,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.90625
+    },
+    {
+      "seed": 6,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.875
+    },
+    {
+      "seed": 7,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.625
+    },
+    {
+      "seed": 7,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 1.0
+    },
+    {
+      "seed": 7,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.96875
+    },
+    {
+      "seed": 8,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.5
+    },
+    {
+      "seed": 8,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.9375
+    },
+    {
+      "seed": 8,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.9375
+    },
+    {
+      "seed": 9,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.53125
+    },
+    {
+      "seed": 9,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.96875
+    },
+    {
+      "seed": 9,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.96875
+    },
+    {
+      "seed": 10,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.625
+    },
+    {
+      "seed": 10,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 1.0
+    },
+    {
+      "seed": 10,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.96875
+    },
+    {
+      "seed": 11,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.3125
+    },
+    {
+      "seed": 11,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.875
+    },
+    {
+      "seed": 11,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.84375
+    },
+    {
+      "seed": 12,
+      "method": "baseline",
+      "best_new": 0.140625,
+      "feasible": 0.53125
+    },
+    {
+      "seed": 12,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.9375
+    },
+    {
+      "seed": 12,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.9375
+    },
+    {
+      "seed": 13,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.65625
+    },
+    {
+      "seed": 13,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.90625
+    },
+    {
+      "seed": 13,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.8125
+    },
+    {
+      "seed": 14,
+      "method": "baseline",
+      "best_new": 0.140625,
+      "feasible": 0.46875
+    },
+    {
+      "seed": 14,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.90625
+    },
+    {
+      "seed": 14,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.84375
+    },
+    {
+      "seed": 15,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.6875
+    },
+    {
+      "seed": 15,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.9375
+    },
+    {
+      "seed": 15,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.90625
+    },
+    {
+      "seed": 16,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.625
+    },
+    {
+      "seed": 16,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.96875
+    },
+    {
+      "seed": 16,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.96875
+    },
+    {
+      "seed": 17,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.59375
+    },
+    {
+      "seed": 17,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.96875
+    },
+    {
+      "seed": 17,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.96875
+    },
+    {
+      "seed": 18,
+      "method": "baseline",
+      "best_new": 0.09375,
+      "feasible": 0.625
+    },
+    {
+      "seed": 18,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.9375
+    },
+    {
+      "seed": 18,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.84375
+    },
+    {
+      "seed": 19,
+      "method": "baseline",
+      "best_new": 0.140625,
+      "feasible": 0.6875
+    },
+    {
+      "seed": 19,
+      "method": "fixed",
+      "best_new": 0.140625,
+      "feasible": 0.84375
+    },
+    {
+      "seed": 19,
+      "method": "learned",
+      "best_new": 0.140625,
+      "feasible": 0.78125
+    }
+  ]
+}

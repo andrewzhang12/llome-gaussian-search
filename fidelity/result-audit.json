@@ -1,0 +1,16 @@
+{
+  "verified_date": "2026-12-12",
+  "score_audit": {
+    "result_directories": ["compact", "compact-repeat", "paper-f2", "paper-f2-repeat"],
+    "paired_seeds_per_task": 12, "tasks": 2, "methods": 3, "runs": 72,
+    "initial_records_regenerated": 1536, "new_scores_recomputed": 6912,
+    "mismatches": 0,
+    "checked": ["same initial observations per seed and same first parent indices across arms", "known top-quarter parents", "unique within-run queries", "160 total paid calls", "320 proposals recorded per round", "score field, maximum, batch mean and feasibility", "fixed and learned control scales"]
+  },
+  "rerun": {
+    "task": "compact", "seed": 11,
+    "methods": ["baseline", "fixed", "learned"],
+    "query_and_score_matches": 288, "mismatches": 0
+  },
+  "software_review": "The search step accesses a surrogate fit to earlier observations. The true scorer runs only after the model proposes candidates and the policy has selected its batch. The mean and log-scale updates are antithetic Gaussian score estimators. Against baseline, Gaussian exploration and proxy guidance change together. Fixed versus learned holds both features common."
+}
