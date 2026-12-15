@@ -2,6 +2,44 @@
 
 This archive contains the implementation, frozen search settings and trial records for Project 2. The [manuscript](manuscript/Report.pdf) describes the design, results and limitations. The original and wider editors run on CPU. The separate full-checkpoint Pythia pilot uses Apple GPU acceleration.
 
+## Verify the main estimates without retraining
+
+From the repository root, run the following commands with Python 3. They use only the standard library and leave the saved records intact.
+
+```sh
+python3 verify_files.py
+python3 verify_results.py
+```
+
+The first command checks the files against the distributed checksum manifest. Run it before rebuilding any files. The second independently reads the saved post-initialization score vectors and trial logs. It checks 51 runs, including the nine wider-editor runs, and compares the recalculated results with the archived summaries and reported values. It also checks the TFBind8 replay trajectories and independent panel endpoints. The expected final line is `PASS - Main point estimates match the archived scores and summaries.`
+
+| Report result | Source of the check |
+|---|---|
+| Table 2, mean largest-to-smallest variance ratios of 5.49 and 6.87 | Each run's `complete.json`, field `policy.condition_number` at the final selection in each of ten rounds. For diagonal covariance the condition number is the variance ratio. The corresponding `policy.covariance_trace` is 8. |
+| Table 3, 50.8% higher mean score per evaluation | The ratio of the two group means, revised fixed divided by original fixed, minus one. The comparison uses seeds 501–506 and treats infeasible calls as zero. |
+| Figure 4, sensitivity to editor size | The three matched seed pairs per policy, with the small-editor runs reused from the six-seed follow-up. |
+| Figure 5, archived measurements | Twenty paired starts on the shared panel under two score rules, then eight paired starts on each of 12 independent panels. |
+
+The commands below cover independent oracle rescoring, recomputing uncertainty intervals, and training fresh models.
+
+## Run the executed walkthrough
+
+[Open the notebook with its saved outputs](LLOME-Walkthrough.ipynb). It walks through a single update with three illustrative candidates, then reads the archived experiments. To run all cells in a fresh environment, open a terminal in the repository root and use the commands below. Only Python, Jupyter, NumPy, SciPy and Matplotlib are needed for the walkthrough.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install jupyterlab nbconvert ipykernel numpy scipy matplotlib
+jupyter lab LLOME-Walkthrough.ipynb
+```
+
+To execute without opening JupyterLab, use the same environment and run the command below. It writes a separate copy under `reruns/`. Run the notebook from the directory containing `scaled/` and `replay/`.
+
+```sh
+mkdir -p reruns
+jupyter nbconvert --to notebook --execute LLOME-Walkthrough.ipynb --output-dir reruns --output LLOME-Walkthrough.ipynb
+```
+
 ## Reproduce the results
 
 Regenerating the figure PDFs uses Matplotlib and a LaTeX installation that provides Latin Modern and the `type1cm` package, such as MacTeX or TeX Live. Each figure embeds its text fonts.
@@ -109,11 +147,24 @@ Andrew Zhang selected the research question and directed the comparisons. OpenAI
 
 ## Rebuild the manuscript
 
-The [LaTeX source](manuscript/sources/Report.tex) defines the article and loads the four empirical PDFs from [manuscript/plots/](manuscript/plots/). From the repository root, use the following commands to compile the article.
+The [article source](manuscript/sources/Report.tex) loads four empirical PDFs and the [workflow diagram](manuscript/sources/workflow.tex). All five PDFs are bundled. To compile the article with the included figures, run the following from the repository root.
 
 ```sh
 cd manuscript
 mkdir -p build
 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build sources/Report.tex
 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build sources/Report.tex
+```
+
+To rebuild the workflow, use a LaTeX installation with TikZ and the standalone class. From the repository root, the commands below also refresh the high-resolution PNG copies embedded in the README using Poppler. The four data figures can first be regenerated with `python make_figures.py . --out manuscript/plots`.
+
+```sh
+cd manuscript
+mkdir -p build
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build sources/workflow.tex
+cp build/workflow.pdf plots/workflow.pdf
+for figure in plots/*.pdf
+do
+    pdftoppm -singlefile -r 300 -png "$figure" "${figure%.pdf}"
+done
 ```

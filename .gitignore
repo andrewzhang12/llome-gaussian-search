@@ -8,3 +8,4 @@ reruns/
 reproduced-plots/
 scaled/pythia-check/checkpoint/
 scaled/pythia-check/qkv-adapters.pt
+.ipynb_checkpoints/
