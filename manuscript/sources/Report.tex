@@ -40,7 +40,11 @@
 {\small Machine Learning \& High-Dimensional Data Mining \enspace$\cdot$\enspace December 2026}
 \end{center}
 \begin{abstract}\noindent
-Under a fixed evaluation budget, a sequence editor must choose which of many proposed edits to score. We use Gaussian black-box search to rank completed edits in Language Model Optimization with Margin Expectation (LLOME). We test whether learning a separate exploration variance for each ranking weight improves the best score found. On one Ehrlich benchmark, the ratio of the largest to the smallest learned variance averaged 5.49, versus 1 by design for isotropic search. Across six paired runs of 30,000 evaluations each, the mean best score was 0.539 with learned variances and 0.571 with fixed variances. The clearest gain came from changing how candidates were ranked. With covariance fixed, predicting feasibility and conditional fitness raised the mean score per evaluation by 50.8\%, from 0.2214 to 0.3338, with gains on all six follow-up seeds. The gain in best score was less certain. A wider editor and a separate test on historical binding measurements also gave little evidence of an advantage from learning the variances.
+We reproduced the core search loop of Language Model Optimization with Margin Expectation (LLOME), introduced by \citet{chen}. On one instance of the synthetic Ehrlich $f_2$ benchmark, we used a smaller language model and retained the original budget of 30,000 evaluations. In our baseline, the model proposed sequence edits, ranked them by likelihood, and learned from the scores of selected edits.
+
+We kept the training procedure fixed and changed how the inner loop selected edits for refinement and evaluation. A Gaussian black-box optimizer used predicted scores to tune eight weights that adjusted the model's ranking. We compared a fixed isotropic Gaussian, which assigns equal variance to all eight weights, with our proposed variant, which learns how much to vary each weight.
+
+Across six paired runs, the best score averaged 0.5703 for likelihood alone, 0.5710 for fixed Gaussian search, and 0.5391 for the learned variant. Learning the variances did not reliably improve the best score on either the synthetic benchmark or archived TFBind8 measurements. In a separate experiment, we held the variances fixed and revised the ranking rule to favor edits likely to satisfy the constraints. The mean score per evaluation rose by 50.8\%, from 0.2214 to 0.3338, with gains in all six follow-up runs. The effect on the best score remained uncertain.
 \end{abstract}
 
 \section{Introduction}
