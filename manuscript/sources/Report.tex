@@ -59,7 +59,7 @@ Our primary hypothesis is that consistently informative features will benefit fr
 \newpage
 \section{Methodology}
 \subsection{Candidate generation and selection in LLOME}
-The editor reads a complete parent string and generates a revision one symbol at a time. At each position, it conditions on the parent and the symbols already generated. Adding two to the logit of the parent's symbol at that position encourages local edits. Each completed child has 32 symbols. The editor never needs to query the benchmark while composing a string.
+The editor reads a complete parent string and generates a revision one symbol at a time. At each position, it conditions on the parent and the symbols already generated. Adding two to the logit of the parent's symbol at that position encourages local edits. Each completed child has 32 symbols. We use none of the evaluation budget to generate or rank these strings. Each selected string counts as one evaluation when the benchmark scores it.
 
 \plotfigure{workflow}{One evaluation round. A run uses one ranking policy throughout. The two Gaussian policies use predictions from previous observations. Likelihood ranking uses the editor alone. All ten refinement stages contribute candidates to the final pool.}{fig:workflow}
 
@@ -155,6 +155,8 @@ Redistributing variance did not reliably improve the best discovery. With the or
 
 The three trajectories in Fig.~\ref{fig:original} remained close through most of the budget. With the revised predictor, learned search exceeded fixed search on one seed, tied on one, and scored lower on four. The mean paired difference was $-0.1094$ $[-0.2266,0.0313]$. On both sets of seeds, covariance adaptation was measurable while the interval for its effect on the best score included zero.
 
+In a separate test, both methods drew batches of 32 edits from the same 64 sets of candidates. The revised predictor ranked candidates more accurately than the original predictor, raising the mean rank correlation with observed utility from 0.119 to 0.595. With the revised predictor, the best score per batch averaged 0.10033 for fixed search and 0.10112 for learned search. This small advantage for learned search did not persist in the full runs, where each batch helped train the editor for the next round. The separate test also used a different editor, only 256 starting examples, and smaller batches, so we cannot attribute the difference to retraining alone.
+
 \newpage
 \subsection{Feasibility-aware selection and query efficiency}
 With isotropic search held fixed, feasibility-aware ranking raised the average true score per evaluation from 0.2214 to 0.3338, a \textbf{50.8\% relative improvement}. The absolute paired gain was 0.1124 (95\% interval $[0.0818,0.1429]$). All six seeds improved. The proportion of feasible queries rose from 75.55\% to 90.87\%, a gain of 15.32 percentage points $[13.76,17.03]$. At 2,000 evaluations per round, that difference amounts to about 306 additional feasible strings.
@@ -178,11 +180,11 @@ Feasibility-aware learned Gaussian & 0.5781 & 0.3184 & 91.76\\
 \bottomrule
 \end{tabular*}\end{minipage}\par\smallskip
 
-The best score rose by 6.9\% on average, from 0.6432 to 0.6875. The absolute difference of 0.0443 had a wider interval $[-0.0938,0.1484]$. The revised fixed policy won on three seeds, tied on two, and lost on one. The evidence for better average use of the budget is stronger than the evidence for a better single discovery.
+With Gaussian variances held fixed, the revised ranking raised the mean best score by 6.9\%, from 0.6432 to 0.6875. The best score rose on three seeds, stayed the same on two, and fell on one. The mean difference was 0.0443, with a 95\% interval of $[-0.0938,0.1484]$. The interval includes zero, so the evidence for a higher best score remains inconclusive.
 
-\plotfigure{trajectory-feasibility}{Best score found so far, averaged over seeds 501--506. Original fixed uses the first predictor. Both feasibility-aware policies use the revised predictor, descriptors, and center step. All curves start from the same genetic archive.}{fig:aware}
+\plotfigure{trajectory-feasibility}{At each evaluation budget, we average the best scores reached so far across six runs (seeds 501--506). The two blue lines compare the original and revised rankings with fixed variances. The blue diamonds and orange triangles compare fixed and learned variances under the revised ranking.}{fig:aware}
 
-The feasibility-aware learned policy produced the highest feasible share (91.76\%), yet its score per call fell below the corresponding fixed policy (Table~\ref{tab:endpoints}). Satisfying the constraints still leaves a wide range of possible scores. The gap in Fig.~\ref{fig:aware} shows why the best observed score remains a separate outcome.
+With feasibility-aware ranking, learned search selected a slightly higher share of feasible strings than fixed search (91.76\% versus 90.87\%, Table~\ref{tab:endpoints}). A string can satisfy every constraint and still match too few target patterns to beat the previous best. It then counts as feasible but leaves the best score in that run unchanged. Figure~\ref{fig:aware} shows how those best scores evolved. After 30,000 evaluations, they averaged 0.5781 for learned search and 0.6875 for fixed search.
 \newpage
 \section{Robustness and empirical evaluation}
 \subsection{Sensitivity to editor capacity}
@@ -201,10 +203,10 @@ On 2,048 records, fixed search gained 0.0298 over baseline under an artificial r
 
 \newpage
 \section{Discussion}
-\subsection{Average query quality and the best discovery}
-Equation~\eqref{eq:utility} rewards high average predicted utility. The primary endpoint rewards finding even one exceptional candidate. An optimizer could raise the batch average by avoiding invalid strings while repeatedly selecting similar, moderately good edits. Such a change would improve query efficiency without necessarily raising the maximum. Across the six follow-up runs, the 50.8\% improvement in mean score per call and the more uncertain 6.9\% gain in best score illustrate the distinction.
+\subsection{Average scores rose in all six paired runs, but best scores rose in only three}
+The two fixed Gaussian runs with seed 502 illustrate how feasibility-aware ranking changed the use of the evaluation budget. Of the 20,000 evaluations after initialization, the original ranking spent 5,298 on infeasible strings. The revised ranking spent 2,250, leaving 3,048 more evaluations for feasible strings. The mean score per evaluation rose from 0.2358 to 0.2887, while both runs reached the same best score of 0.75.
 
-The same distinction helps interpret a diagnostic on 64 fixed proposal pools. Separating feasibility from conditional fitness raised the mean rank correlation between predicted and observed utility from 0.119 to 0.595. With that revised predictor, learned search slightly raised the mean best of 32 selections from 0.10033 to 0.10112. The complete search showed no corresponding advantage. Each live selection affects the next training set, but the diagnostic also used a different editor, only 256 initial examples, and smaller batches. The contrast cannot isolate the effect of retraining.
+The optimizer in Eq.~\eqref{eq:utility} favors rankings under which the selected edits are expected to score well on average. Since an infeasible string contributes zero to the mean, replacing it with any edit that earns a positive score raises the average. Once a run has reached 0.75, however, only an edit scoring above 0.75 can improve its best result.
 
 \subsection{Limitations and testable extensions}
 All full-budget synthetic comparisons share one benchmark instance and one genetic start. A follow-up could repeat the paired comparisons across independently generated instances and vary the predictor, feature set, and center step separately. We expect the transition-based feasibility estimate to help most when the adjacency rules are restrictive. Varying one component at a time would show how much of the observed gain came from that estimate.
