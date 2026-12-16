@@ -1,10 +1,14 @@
 # Adaptive Gaussian search for candidate selection in LLOME
 
-[Read the paper](manuscript/Report.pdf) · [Open the executed notebook](LLOME-Walkthrough.ipynb) · [Reproduce the experiments](REPRODUCE.md)
+**Solo class project for IEOR 6617** · Machine Learning and High-Dimensional Data Analysis · Fall 2026
+
+This repository contains the report, code, and results for Project 2, a course assignment on black-box optimization in LLOME.
+
+[Read the report](manuscript/Report.pdf) · [Open the executed notebook](LLOME-Walkthrough.ipynb) · [Reproduce the experiments](REPRODUCE.md)
 
 We tested whether learning **how far to explore each of eight ranking weights** helps a language model find better edits under a budget of 30,000 evaluations. The learned Gaussian changed how it explored, but neither six-seed comparison showed a reliable improvement in the best score found. **Feasibility-aware ranking raised the mean score per evaluation by 50.8%** with the Gaussian covariance held fixed.
 
-You can find each required step in the following sections of the [paper](manuscript/Report.pdf).
+You can find each required step in the following sections of the [report](manuscript/Report.pdf).
 
 | Project objective | Where to look | Implementation and evidence |
 |---|---|---|
